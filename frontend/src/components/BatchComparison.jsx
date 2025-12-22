@@ -254,8 +254,8 @@ function BatchComparison({ selectedFile, onClose, settings }) {
                   </div>
                 ) : (
                   <>
-                    <h6 className="mt-3 mb-3">TOP {Math.min(5, results.results.length)} najbardziej podobnych plików:</h6>
-                    <Table responsive hover>
+                    <h6 className="mt-3 mb-3" style={{color: 'var(--text-primary)'}}>TOP {Math.min(5, results.results.length)} najbardziej podobnych plików:</h6>
+                    <Table responsive hover className="modern-table">
                       <thead>
                         <tr>
                           <th>#</th>

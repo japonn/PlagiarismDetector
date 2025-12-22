@@ -254,9 +254,9 @@ function App() {
         )}
       </Container>
 
-      <footer className="bg-light text-center py-3 mt-4">
+      <footer className="modern-footer text-center py-3 mt-4">
         <Container>
-          <small className="text-muted">
+          <small style={{color: 'var(--text-muted)'}}>
             Praca inżynierska - System wykrywania plagiatu w kodzie źródłowym
           </small>
         </Container>
