@@ -324,14 +324,9 @@ function BatchComparison({ selectedFile, onClose, settings }) {
                 )}
 
                 <div className="text-center mt-3">
-                  <div className="d-flex gap-3 justify-content-center flex-wrap">
-                    <button className="btn-modern-primary" onClick={exportToPDF}>
-                      📄 Eksportuj do PDF
-                    </button>
-                    <button className="btn-modern-secondary" onClick={() => setResults(null)}>
-                      🔄 Nowe porównanie
-                    </button>
-                  </div>
+                  <button className="btn-modern-primary" onClick={exportToPDF}>
+                    📄 Eksportuj do PDF
+                  </button>
                 </div>
               </div>
             )}
