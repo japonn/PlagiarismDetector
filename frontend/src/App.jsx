@@ -3,6 +3,7 @@ import { Container, Button, Alert, Modal } from 'react-bootstrap';
 import Upload from './components/Upload';
 import BatchComparison from './components/BatchComparison';
 import Settings from './components/Settings';
+import ThemeToggle from './components/ThemeToggle';
 import apiService from './services/api';
 import './styles/modern-theme.css';
 
@@ -40,11 +41,21 @@ function App() {
     const savedSettings = localStorage.getItem('plagiarismDetectorSettings');
     return savedSettings ? JSON.parse(savedSettings) : DEFAULT_SETTINGS;
   });
+  const [theme, setTheme] = useState(() => {
+    // Load theme from localStorage or default to light
+    const savedTheme = localStorage.getItem('plagiarismDetectorTheme');
+    return savedTheme || 'light';
+  });
 
   useEffect(() => {
     checkApiHealth();
     loadSubmissions();
   }, [refreshTrigger]);
+
+  // Apply theme to document root
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   const checkApiHealth = async () => {
     try {
@@ -80,6 +91,12 @@ function App() {
     localStorage.setItem('plagiarismDetectorSettings', JSON.stringify(newSettings));
   };
 
+  const handleThemeChange = (newTheme) => {
+    setTheme(newTheme);
+    // Save to localStorage
+    localStorage.setItem('plagiarismDetectorTheme', newTheme);
+  };
+
   const filteredSubmissions = submissions.filter(sub =>
     sub.filename?.toLowerCase().includes(searchTerm.toLowerCase()) ||
     sub.language?.toLowerCase().includes(searchTerm.toLowerCase())
@@ -95,15 +112,18 @@ function App() {
               <span style={{fontSize: '1.25rem'}}>🔍</span>
               <strong style={{fontSize: '1rem'}}>Plagiarism Detector</strong>
             </div>
-            {apiStatus && (
-              <div>
-                {apiStatus === 'connected' ? (
-                  <span className="modern-badge modern-badge-success" style={{fontSize: '0.75rem', padding: '0.25rem 0.625rem'}}>✓ Connected</span>
-                ) : (
-                  <span className="modern-badge modern-badge-danger" style={{fontSize: '0.75rem', padding: '0.25rem 0.625rem'}}>✗ Offline</span>
-                )}
-              </div>
-            )}
+            <div className="d-flex align-items-center gap-3">
+              <ThemeToggle theme={theme} onThemeChange={handleThemeChange} />
+              {apiStatus && (
+                <div>
+                  {apiStatus === 'connected' ? (
+                    <span className="modern-badge modern-badge-success" style={{fontSize: '0.75rem', padding: '0.25rem 0.625rem'}}>✓ Connected</span>
+                  ) : (
+                    <span className="modern-badge modern-badge-danger" style={{fontSize: '0.75rem', padding: '0.25rem 0.625rem'}}>✗ Offline</span>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </Container>
       </div>

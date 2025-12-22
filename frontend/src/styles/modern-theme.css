@@ -14,7 +14,7 @@
   --accent-danger: #ef4444;
   --accent-info: #3b82f6;
 
-  /* Neutral Colors */
+  /* Neutral Colors - Light Theme */
   --bg-primary: #ffffff;
   --bg-secondary: #f8fafc;
   --bg-tertiary: #f1f5f9;
@@ -50,6 +50,31 @@
   --spacing-2xl: 3rem;
 }
 
+/* Dark Theme */
+[data-theme="dark"] {
+  /* Neutral Colors - Dark Theme */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-tertiary: #0f1729;
+  --text-primary: #e4e4e7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Borders & Shadows for Dark */
+  --border-color: #27272a;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+
+  /* Accent Colors - Slightly brighter for dark mode */
+  --accent-success: #34d399;
+  --accent-warning: #fbbf24;
+  --accent-danger: #f87171;
+  --accent-info: #60a5fa;
+}
+
 /* Global Styles */
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -59,6 +84,11 @@ body {
   background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
   min-height: 100vh;
   color: var(--text-primary);
+  transition: background var(--transition-base), color var(--transition-base);
+}
+
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, #0f1729 0%, #1a1a2e 100%);
 }
 
 /* Sticky Header */
@@ -67,7 +97,7 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  background: white;
+  background: var(--bg-primary);
   border-bottom: 1px solid var(--border-color);
   padding: 0.75rem 0;
   z-index: 1000;
@@ -521,4 +551,39 @@ body {
 .modern-slider::-moz-range-thumb:hover {
   transform: scale(1.2);
   box-shadow: var(--shadow-lg);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--bg-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-toggle:hover {
+  background: var(--bg-primary);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-icon {
+  font-size: 1.25rem;
+  transition: transform var(--transition-base);
+}
+
+.theme-toggle:hover .theme-icon {
+  transform: rotate(20deg);
 }
