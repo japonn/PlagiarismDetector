@@ -1,14 +1,4 @@
-"""
-Line Comparator - Porównanie linii kodu
-
-Algorytm:
-1. Wczytuje oba pliki
-2. Normalizuje każdą linię (usuwa białe znaki, komentarze)
-3. Porównuje znormalizowane linie
-4. Oblicza współczynnik podobieństwa
-
-Złożoność: O(n*m) gdzie n, m to liczby linii
-"""
+"""Line Comparator - Porównanie linii kodu"""
 
 import re
 import time

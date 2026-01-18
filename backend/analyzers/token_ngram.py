@@ -1,24 +1,4 @@
-"""
-Token-based N-gram Analyzer - Analiza N-gramów tokenów
-
-Algorytm:
-1. Tokenizuje kod na tokeny semantyczne (słowa kluczowe, identyfikatory, operatory)
-2. Tworzy n-gramy z sekwencji tokenów (nie znaków!)
-3. Porównuje zbiory n-gramów używając Jaccard similarity
-
-Zalety nad character n-grams:
-- Bardziej odporny na zmiany formatowania (białe znaki, wcięcia)
-- Wykrywa strukturalne podobieństwa w kodzie
-- Ignoruje kosmetyczne różnice (nazwy zmiennych można zmienić ale struktura zostaje)
-- Wykrywa skopiowane bloki logiczne
-
-Przykład:
-Kod: "def add(a, b):"
-Character 3-grams: "def", "ef ", "f a", ...
-Token 3-grams: ("def", "add", "("), ("add", "(", "a"), ("(", "a", ","), ...
-
-Złożoność: O(n) gdzie n to liczba tokenów
-"""
+"""Token-based N-gram Analyzer - Analiza N-gramów tokenów"""
 
 import re
 import time

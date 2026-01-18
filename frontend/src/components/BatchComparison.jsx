@@ -13,6 +13,7 @@ function BatchComparison({ selectedFile, onClose, settings }) {
   const [results, setResults] = useState(null);
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [selectedComparison, setSelectedComparison] = useState(null);
+  const [showAllResults, setShowAllResults] = useState(false);
   const resultsRef = useRef(null);
 
   // Auto-compare po wybraniu pliku
@@ -254,34 +255,144 @@ function BatchComparison({ selectedFile, onClose, settings }) {
                   </div>
                 ) : (
                   <>
-                    <h6 className="mt-3 mb-3" style={{color: 'var(--text-primary)'}}>TOP {Math.min(5, results.results.length)} najbardziej podobnych plików:</h6>
-                    <Table responsive hover className="modern-table">
-                      <thead>
-                        <tr>
-                          <th>#</th>
-                          <th>Plik</th>
-                          <th>Podobieństwo</th>
-                          <th>Szczegóły</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {results.results.map((result, idx) => (
-                          <AnimatedResult
-                            key={result.target_id}
-                            result={result}
-                            index={idx}
-                            onDetailsClick={() => {
-                              setSelectedComparison({
-                                ...result,
-                                source_id: results.source.id,
-                                source_filename: results.source.filename
-                              });
-                              setShowDetailModal(true);
-                            }}
-                          />
-                        ))}
-                      </tbody>
-                    </Table>
+                    {!showAllResults ? (
+                      <>
+                        <h6 className="mt-3 mb-3" style={{color: 'var(--text-primary)'}}>TOP {Math.min(5, results.results.length)} najbardziej podobnych plików:</h6>
+                        <Table responsive hover className="modern-table">
+                          <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>Plik</th>
+                              <th>Podobieństwo</th>
+                              <th>Szczegóły</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {results.results.slice(0, 5).map((result, idx) => (
+                              <AnimatedResult
+                                key={result.target_id}
+                                result={result}
+                                index={idx}
+                                onDetailsClick={() => {
+                                  setSelectedComparison({
+                                    ...result,
+                                    source_id: results.source.id,
+                                    source_filename: results.source.filename
+                                  });
+                                  setShowDetailModal(true);
+                                }}
+                              />
+                            ))}
+                          </tbody>
+                        </Table>
+                      </>
+                    ) : null}
+
+                    {/* Przycisk "Pokaż wszystkie wyniki" - zawsze widoczny gdy są wyniki */}
+                    {results.results.length > 0 && (
+                      <div className="text-center mt-3 mb-3">
+                        <button
+                          className="btn-modern-secondary"
+                          onClick={() => setShowAllResults(!showAllResults)}
+                          style={{padding: '0.75rem 1.5rem'}}
+                        >
+                          {showAllResults ? '▲ Pokaż TOP 5' : `▼ Pokaż wszystkie wyniki (${results.results.length})`}
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Pełna lista wyników (rozwijalna) */}
+                    {showAllResults && (
+                      <div className="mt-4 fade-in">
+                        <h6 className="mb-3" style={{color: 'var(--text-primary)'}}>📋 Pełna lista wyników ({results.results.length} plików):</h6>
+                        <Table responsive hover className="modern-table">
+                          <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>Plik docelowy</th>
+                              <th>Średnia</th>
+                              <th>Porównanie liniowe</th>
+                              <th>N-gram</th>
+                              <th>Winnowing</th>
+                              <th>N-gram tokenowy</th>
+                              <th>Akcje</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {results.results.map((result, idx) => (
+                              <tr key={result.target_id} className="fade-in" style={{animationDelay: `${idx * 0.05}s`}}>
+                                <td><strong>#{idx + 1}</strong></td>
+                                <td>
+                                  <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+                                    <span className="language-badge" style={{
+                                      backgroundColor: 'var(--primary-color)',
+                                      color: 'white',
+                                      padding: '2px 8px',
+                                      borderRadius: '4px',
+                                      fontSize: '0.75rem',
+                                      fontWeight: 'bold'
+                                    }}>
+                                      {result.target_language}
+                                    </span>
+                                    <span>{result.target_filename}</span>
+                                  </div>
+                                </td>
+                                <td>
+                                  <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+                                    <span className={`modern-badge modern-badge-${getSimilarityVariant(result.similarity)}`}>
+                                      {(result.similarity * 100).toFixed(1)}%
+                                    </span>
+                                    <div style={{
+                                      width: '60px',
+                                      height: '6px',
+                                      backgroundColor: 'var(--bg-secondary)',
+                                      borderRadius: '3px',
+                                      overflow: 'hidden'
+                                    }}>
+                                      <div style={{
+                                        width: `${result.similarity * 100}%`,
+                                        height: '100%',
+                                        backgroundColor: result.similarity >= settings.thresholds.high ? '#ef4444' :
+                                                        result.similarity >= settings.thresholds.medium ? '#f59e0b' : '#10b981',
+                                        transition: 'width 0.5s ease'
+                                      }}></div>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td>
+                                  <span className="text-muted">{(result.line_score * 100).toFixed(1)}%</span>
+                                </td>
+                                <td>
+                                  <span className="text-muted">{(result.ngram_score * 100).toFixed(1)}%</span>
+                                </td>
+                                <td>
+                                  <span className="text-muted">{(result.winnowing_score * 100).toFixed(1)}%</span>
+                                </td>
+                                <td>
+                                  <span className="text-muted">{(result.token_ngram_score * 100).toFixed(1)}%</span>
+                                </td>
+                                <td>
+                                  <button
+                                    className="btn-modern-primary"
+                                    style={{padding: '0.375rem 0.75rem', fontSize: '0.875rem'}}
+                                    onClick={() => {
+                                      setSelectedComparison({
+                                        ...result,
+                                        source_id: results.source.id,
+                                        source_filename: results.source.filename
+                                      });
+                                      setShowDetailModal(true);
+                                    }}
+                                  >
+                                    📊 Szczegóły
+                                  </button>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </Table>
+                      </div>
+                    )}
 
                     {results.results.length > 0 && (
                       <div className={`modern-alert modern-alert-${getSimilarityVariant(results.results[0].similarity)} mt-3 fade-in`}>

@@ -1,40 +1,4 @@
-"""
-Comment & String Analyzer - Analiza komentarzy i stringów
-
-Algorytm:
-1. Ekstraktuje wszystkie komentarze z kodu (liniowe i blokowe)
-2. Ekstraktuje wszystkie literały stringowe
-3. Normalizuje i porównuje te elementy używając Jaccard similarity
-
-Zastosowanie:
-- Wykrywa skopiowane komentarze (często zapominane podczas "czyszczenia" plagiatu)
-- Wykrywa identyczne stringi (komunikaty błędów, nazwy, stałe tekstowe)
-- Uzupełnia algorytmy strukturalne (tokeny, n-gramy)
-
-Zalety:
-- Wykrywa komentarze - często ignorowane przez plagiatora
-- Proste w implementacji
-- Szybkie wykonanie O(n)
-- Wykrywa identyczne stringi (trudne do ukrycia)
-
-Wady:
-- Łatwe do obejścia (usunięcie komentarzy)
-- Mało skuteczne przy zminimalizowanym kodzie
-- Nie wykrywa zmian strukturalnych
-
-Przykład:
-Kod 1:
-    # Calculate sum of two numbers
-    def add(a, b):
-        return a + b  # Simple addition
-
-Kod 2:
-    # Calculate sum of two numbers
-    def sum(x, y):
-        return x + y  # Simple addition
-
-Comment similarity: 100% (identyczne komentarze mimo zmiany nazw)
-"""
+"""Comment & String Analyzer - Analiza komentarzy i stringów"""
 
 import re
 import time

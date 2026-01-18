@@ -1,18 +1,4 @@
-"""
-N-gram Text Analyzer - Analiza N-gramów tekstowych
-
-Algorytm:
-1. Dzieli tekst na n-gramy (ciągi n znaków)
-2. Tworzy zbiory n-gramów dla obu plików
-3. Oblicza podobieństwo Jaccard
-
-N-gramy są skuteczne w wykrywaniu plagiatu, ponieważ:
-- Wykrywają podobieństwa mimo zmiany nazw zmiennych
-- Są odporne na drobne modyfikacje
-- Wykrywają skopiowane fragmenty kodu
-
-Złożoność: O(n + m) gdzie n, m to długości tekstów
-"""
+"""N-gram Text Analyzer - Analiza N-gramów tekstowych"""
 
 import re
 import time

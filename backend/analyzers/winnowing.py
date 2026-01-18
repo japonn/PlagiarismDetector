@@ -1,24 +1,4 @@
-"""
-Winnowing Algorithm - Fingerprinting dla wykrywania plagiatu
-
-Algorytm Winnowing (Schleimer, Wilkerson, Aiken - 2003):
-1. Tokenizuje kod i generuje hash dla każdego tokenu
-2. Tworzy k-gramy hashów
-3. Używa sliding window do wyboru reprezentatywnych fingerprintów
-4. Porównuje fingerprints między plikami
-
-Zalety:
-- Odporny na drobne modyfikacje (zmiana nazw zmiennych, formatowanie)
-- Gwarantuje wykrycie duplikacji powyżej określonego progu
-- Używany w MOSS (Measure of Software Similarity)
-- Efektywny dla dużych plików
-
-Parametry:
-- k: rozmiar k-gramu (domyślnie 5)
-- w: rozmiar okna (window size, domyślnie 4)
-
-Złożoność: O(n) gdzie n to liczba tokenów
-"""
+"""Winnowing Algorithm - Fingerprinting dla wykrywania plagiatu"""
 
 import re
 import hashlib

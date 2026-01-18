@@ -342,7 +342,7 @@ def compare_with_all(file_id):
     """
     Porównuje wybrany plik ze wszystkimi innymi plikami w bazie (tego samego języka)
 
-    Zwraca TOP 5 najbardziej podobnych plików
+    Zwraca wszystkie porównane pliki posortowane według podobieństwa malejąco
 
     Accepts custom weights in request body:
     {
@@ -484,9 +484,7 @@ def compare_with_all(file_id):
         # Sortuj malejąco po podobieństwie
         results.sort(key=lambda x: x['similarity'], reverse=True)
 
-        # Weź TOP 5
-        top_results = results[:5]
-
+        # Zwróć wszystkie wyniki (frontend sam zdecyduje ile pokazać)
         return jsonify({
             'success': True,
             'source': {
@@ -496,7 +494,7 @@ def compare_with_all(file_id):
                 'lines': source.lines_count
             },
             'total_compared': len(results),
-            'results': top_results
+            'results': results  # Zwracamy wszystkie wyniki zamiast tylko TOP 5
         })
 
     except Exception as e:
